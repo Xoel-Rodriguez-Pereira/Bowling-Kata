@@ -85,30 +85,24 @@ def test_two_strikes_in_extra_rolls():
 @pytest.mark.extra_rolls
 def test_one_strike_in_extra_roll():
     # one strike in extra roll
-    automata = Automaton()
     pins = "8/549-XX5/53639/9/X"
     total = 149
-    score_card = ScoreCard(pins)
-    automata.set_input(score_card)
-    assert automata.output() == total
+    scoreCard = ScoreCard(pins)
+    assert scoreCard.calculateScore() == total
 
 @pytest.mark.extra_rolls
 def test_spare_in_extra_roll():
     # spare in extra roll
-    automata = Automaton()
     pins = "X5/X5/XX5/--5/X5/"
     total = 175
-    score_card = ScoreCard(pins)
-    automata.set_input(score_card)
-    assert automata.output() == total
+    scoreCard = ScoreCard(pins)
+    assert scoreCard.calculateScore() == total
 
 @pytest.mark.extra_rolls
 def test_triple_strike_before_extra_rolls():
     # 12 strikes is a “Thanksgiving Turkey”
     # 2 strikes in extra rolls
-    automata = Automaton()
     pins = "XXXXXXXXXXXX"
     total = 300
-    score_card = ScoreCard(pins)
-    automata.set_input(score_card)
-    assert automata.output() == total
+    scoreCard = ScoreCard(pins)
+    assert scoreCard.calculateScore() == total
